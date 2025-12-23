@@ -1,27 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <title>Chef Details</title>
     <style type="text/css">
-        body {
-            width: 800px;
-            margin: auto;
-            font-family: Arial, sans-serif;
-        }
-        h1 {
-            color: #333;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            padding: 5px;
-            margin: 5px 0;
-            background-color: #f5f5f5;
-            border-radius: 3px;
-        }
+        body { width: 800px; margin: auto; font-family: Arial, sans-serif; }
+        h1 { color: #333; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 5px; margin: 5px 0; background-color: #f5f5f5; border-radius: 3px; }
     </style>
 </head>
 <body>
@@ -29,19 +15,15 @@
     <h1>Chef: <span th:text="${chef.firstName + ' ' + chef.lastName}">Gordon Ramsay</span></h1>
 </header>
 <section>
-    <h2>Bio: <span th:text="${chef.bio}">World-renowned chef...</span></h2>
-
+    <h2>Bio: <span th:text="${chef.bio}">World-renowned chef</span></h2>
     <h2>Dishes prepared by this chef:</h2>
     <ul>
-        <li th:each="dish : ${dishes}">
-            <span th:text="${dish.name}">Dish Name</span>
-            (<span th:text="${dish.cuisine}">Cuisine</span>,
-            <span th:text="${dish.preparationTime}">0</span> min)
+        <li th:each="dish : ${chef.dishes}"
+            th:text="${dish.name + ' (' + dish.cuisine + ', ' + dish.preparationTime + ' min)'}">
+            Dish Name
         </li>
     </ul>
+    <a href="/listChefs">Back to Chefs</a>
 </section>
-
-<br/>
-<a href="/listChefs">Select another Chef</a> | <a href="/dishes">Back to Dishes</a>
 </body>
 </html>

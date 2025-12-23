@@ -1,47 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>All Dishes</title>
+    <title>Dishes</title>
     <style>
-        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+        body {
+            width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, td, th {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .action-links a, .action-links button {
+            margin-right: 10px;
+        }
+        .add-dish-link {
+            margin-top: 20px;
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
-<h1>Dishes List</h1>
+<header>
+    <h1>Welcome to Our Restaurant</h1>
+    <div sec:authorize="isAuthenticated()">
+        <a href="/logout">Logout</a>
+    </div>
+    <div sec:authorize="!isAuthenticated()">
+        <a href="/login">Login</a>
+    </div>
+</header>
 
-<div th:if="${hasError}">
-    <h3 style="color: red" th:text="${error}"></h3>
-</div>
+<main>
+    <h2>Our Dishes</h2>
 
-<a href="/dishes/dish-form">Add New Dish</a>
-<br/><br/>
+    <div sec:authorize="hasRole('ADMIN')" class="add-dish-link">
+        <a href="/dishes/dish-form">Add new dish</a>
+    </div>
 
-<table>
-    <thead>
-    <tr>
-        <th>Dish ID</th>
-        <th>Name</th>
-        <th>Cuisine</th>
-        <th>Prep Time</th>
-        <th>Chef</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="dish : ${dishes}">
-        <td th:text="${dish.dishId}"></td>
-        <td th:text="${dish.name}"></td>
-        <td th:text="${dish.cuisine}"></td>
-        <td th:text="${dish.preparationTime}"></td>
-        <td th:text="${dish.chef != null} ? ${dish.chef.firstName + ' ' + dish.chef.lastName} : 'No Chef'"></td>
-        <td>
-            <a th:href="@{'/dishes/dish-form/{id}'(id=${dish.id})}">Edit</a>
-            <a th:href="@{'/dishes/delete/{id}'(id=${dish.id})}">Delete</a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Cuisine</th>
+            <th>Preparation Time (min)</th>
+            <th sec:authorize="hasRole('ADMIN')">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="dish : ${dishes}">
+            <td th:text=" ${dish.name}"></td>
+            <td th:text=" ${dish.cuisine}"></td>
+            <td th:text=" ${dish.preparationTime}"></td>
+            <td sec:authorize="hasRole('ADMIN')" class="action-links">
+                <form th:action="@{'/dishes/delete/{id}' (id=${dish.id})}" th:method="post" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+                <a th:href="@{'/dishes/dish-form/{id}' (id=${dish.id})}">Edit</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
 
 </body>
 </html>

@@ -42,7 +42,10 @@
     <h2>Select dish:</h2>
     <form action="/chefDetails" method="POST">
         <input type="hidden" name="chefId" th:value="${chefId}">
-        <input th:each="dish : ${dishes}" type="radio" name="dishId" th:value="${dish.id}" style="white-space: pre" th:utext="${dish.getName()} + '<br />'"/>
+        <h2>Select dish:</h2>
+        <div th:each="dish : ${dishes}">
+            <input type="radio" name="dishId" th:value="${dish.id}" th:text="${dish.name}"> <br/>
+        </div>
         <br/>
         <input type="submit" value="Add dish">
     </form>

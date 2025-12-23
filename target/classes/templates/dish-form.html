@@ -9,9 +9,11 @@
 </head>
 <body>
 <h1>Add/Edit Dish</h1>
-<form th:action="${dish.id != null} ? '/dishes/edit/' + ${dish.id} : '/dishes/add'" method="post">
+<form th:action="@{'/dishes/add'}" th:if="${dish.id == null}" method="post">
+    <input type="hidden" name="dishId" th:value="${dish.dishId}" />
+
     <div>
-        <label>Dish ID:</label>
+        <label>Dish ID (Unique String):</label>
         <input type="text" name="dishId" th:value="${dish.dishId}" required>
     </div>
     <div>
@@ -26,10 +28,9 @@
         <label>Preparation Time (min):</label>
         <input type="number" name="preparationTime" th:value="${dish.preparationTime}" required>
     </div>
-
     <div>
         <label>Chef:</label>
-        <select name="chefId" class="form-control">
+        <select name="chefId" required>
             <option th:each="chef : ${chefs}"
                     th:value="${chef.id}"
                     th:text="${chef.firstName + ' ' + chef.lastName}"
@@ -37,10 +38,39 @@
             </option>
         </select>
     </div>
-
-    <br/>
-    <button type="submit">Submit</button>
-    <a href="/dishes">Back</a>
+    <button type="submit">Create</button>
 </form>
+
+<form th:action="@{'/dishes/edit/{id}' (id=${dish.id})}" th:if="${dish.id != null}" method="post">
+    <div>
+        <label>Dish ID (Unique String):</label>
+        <input type="text" name="dishId" th:value="${dish.dishId}" required>
+    </div>
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${dish.name}" required>
+    </div>
+    <div>
+        <label>Cuisine:</label>
+        <input type="text" name="cuisine" th:value="${dish.cuisine}" required>
+    </div>
+    <div>
+        <label>Preparation Time (min):</label>
+        <input type="number" name="preparationTime" th:value="${dish.preparationTime}" required>
+    </div>
+    <div>
+        <label>Chef:</label>
+        <select name="chefId" required>
+            <option th:each="chef : ${chefs}"
+                    th:value="${chef.id}"
+                    th:text="${chef.firstName + ' ' + chef.lastName}"
+                    th:selected="${dish.chef != null && dish.chef.id == chef.id}">
+            </option>
+        </select>
+    </div>
+    <button type="submit">Update</button>
+</form>
+
+<a href="/dishes">Back</a>
 </body>
 </html>
